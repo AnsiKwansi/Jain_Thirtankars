@@ -274,8 +274,11 @@
     const emblem = storyField("emblem");
     const telling = storyField("traditionNote");
     const question = storyField("openQuestion");
-    const horse = /horse/i.test(seat.emblem || "");
-    const symbolWord = blank(seat.emblem) ? "" : (horse ? "Horse" : "Symbol");
+    const lanchanMatch = /lanchan is an? (bull|elephant|horse|monkey|bird)/i.exec(seat.emblem || "");
+    const symbolWord = lanchanMatch
+      ? lanchanMatch[1].charAt(0).toUpperCase() + lanchanMatch[1].slice(1).toLowerCase()
+      : (blank(seat.emblem) ? "" : "Symbol");
+    const horse = symbolWord === "Horse";
     const symbolBanner = symbolWord
       ? '<div class="symbol-banner"><div class="symbol-mark">' + (horse ? HORSE : "<span>★</span>") + "</div><div><strong>" +
         esc(symbolWord) + "</strong><p>His lanchan. The mark that tells him apart.</p></div></div>"
