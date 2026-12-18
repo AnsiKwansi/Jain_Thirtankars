@@ -297,6 +297,7 @@
     }).join("");
 
     return (
+      '<div class="story-page">' +
       hero(seat.name, "Story " + pad(seat.id), "", statusOf(seat, MAIN_KEYS)) +
       '<article class="panel story-board">' +
       '<div class="story-tabs" role="tablist" aria-label="Parts of this story">' + tabs + "</div>" +
@@ -322,7 +323,7 @@
       fieldBlock(STORY_SOURCES, seat.sources, "sources-last") +
       '<p class="file-note">Writers: type between the quotes in <code>content/tirthankaras/' +
       pad(seat.id) + "-" + esc(seat.slug) + ".js</code>, then refresh.</p></div>" +
-      "</article>"
+      "</article></div>"
     );
   }
 
